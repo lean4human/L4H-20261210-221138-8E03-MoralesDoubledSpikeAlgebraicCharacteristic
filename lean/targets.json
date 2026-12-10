@@ -31,8 +31,8 @@
         "locator": "Section 5, Question 5.3, p. 12 of arXiv:2612.14131v1.",
         "path": "README.md",
         "prior_credit": "Morales constructed the doubled spike and determined its linear characteristic set in Theorem 1.4. His construction starts from Lazarson’s spike, identified in spike coordinates by Wu and Sun. Morales cites Lindström for the algebraic characteristic set of the original Lazarson spike.",
-        "revision": "174c0cbab613aff859d5893d738a0696b78ed7d1",
-        "sha256": "935a32095daebf98b998b2666e2edb69f56f2acdca1b360c7fb32a3d3cdf0de8"
+        "revision": "f167a3e8ce073b9bbc339ebaf5c3649d8f1e0c27",
+        "sha256": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f"
       },
       "state": "preparing",
       "target_digest": "2f38173db91b75a41b9275334bf9b49dc538d75e7ad38798af1292cbe53f6baa"
