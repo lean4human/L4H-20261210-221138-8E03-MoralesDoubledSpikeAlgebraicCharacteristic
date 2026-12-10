@@ -24,6 +24,30 @@
           "value": "此问考察同一个倍增尖峰拟阵能否在其线性表示所排除的某个正特征下用代数依赖实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime two gives the six-leg example in Section 3.1. The empty leg selection is a zero-sum selection. The full selection has nonzero sum because its original leg count is one more than the construction prime. The tip is handled by the nontransversal criterion, and the equivalence also tests the empty ground subset.",
+        "correspondence": {
+          "conclusion": "For each prime, the affirmative proposition requires a field extension and one labelling that preserves and reflects matroid independence for every ground subset.",
+          "correspondence": "The finite index and two Boolean choices relabel the paper’s legs and endpoints. The basis test recovers its exact matroid. The independence equivalence characterizes an algebraic representation of that matroid.",
+          "definitions": "Definitions 2.5–2.7 give the ground and transversals. Lemma 2.9 gives the basis test. Section 3, Proposition 3.2 and the proof of Theorem 1.4 fix the doubled spike. Section 5 defines algebraicity using a field extension and algebraically independent labels.",
+          "hypotheses": "The parameter ranges over all primes. The witness base field has positive characteristic different from the parameter. Labels lie in an extension of that base.",
+          "reviewer": "site-review-ME4N2jdiTTGmXYpV09zMXv8aKq_Mf6bdChx96xw5MFM",
+          "scope": "This is the universally affirmative reading of the question for the specific family from Theorem 1.4. Its negation requires a prime whose specific doubled spike has no algebraic representation in any other positive characteristic.",
+          "source_statement": "In Section 5, page 12 of arXiv:2612.14131v1, Santiago Morales asks in Question 5.3 whether his doubled spike is algebraic over a field of positive characteristic different from its construction prime."
+        },
+        "dependencies": "The correspondence uses Definitions 2.5–2.7, Lemma 2.9, Section 3, Definition 3.1, Proposition 3.2, the proof of Theorem 1.4, and Section 5 on pages 11–12. Mathlib supplies fields, algebras, finite sets, primality, ring characteristic and algebraic independence.",
+        "domains": "The ground is finite. From an arbitrary representation retain the finitely many coefficients from one nonzero polynomial relation for each dependent subset. Over the prime field these coefficients generate a countable subfield. Adjoining the finitely many labels gives a countable extension. Dependence retains its chosen relation and independence descends to the smaller base, so both fields can be presented on small types.",
+        "evidence": {
+          "audit_sha256": "4768d83c6b7ba20655f3ed47126f03912b0d02e897f16b06eb1705141391c221",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a4b86e858553dd29719f4e385f665791e4e0862767a3bcc1a5811ef9891046f"
+        },
+        "nonvacuity": "For each prime, selecting the second endpoint on one doubled leg produces a basis, and selecting it on none yields a dependent transversal. The same labelling must realize both behaviours. Page 11 establishes algebraicity in the construction characteristic, outside the requested witness range.",
+        "preparer": "site-publication-f167a3e8ce073b9bbc339ebaf5c3649d8f1e0c27",
+        "reviewer": "site-review-ME4N2jdiTTGmXYpV09zMXv8aKq_Mf6bdChx96xw5MFM",
+        "source_sha256": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f",
+        "target_digest": "2f38173db91b75a41b9275334bf9b49dc538d75e7ad38798af1292cbe53f6baa"
+      },
       "source": {
         "authors": [
           "Santiago Morales"
@@ -34,7 +58,7 @@
         "revision": "f167a3e8ce073b9bbc339ebaf5c3649d8f1e0c27",
         "sha256": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f38173db91b75a41b9275334bf9b49dc538d75e7ad38798af1292cbe53f6baa"
     }
   }
