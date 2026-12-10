@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221138-8E03-MoralesDoubledSpikeAlgebraicCharacteristic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each prime $p$, is Morales’s doubled Lazarson spike $M_p$ algebraic over some field $F$ with $\\operatorname{char}(F)>0$ and $\\operatorname{char}(F)\\ne p$? An algebraic representation over $F$ consists of a field extension $L/F$ and labels $x_e\\in L$ for the ground elements. For every subset $I$ of the ground set, $I$ is independent in $M_p$ exactly when the indexed family $(x_e)_{e\\in I}$ is algebraically independent over $F$.",
+          "title": "Algebraic representability of Morales’s doubled spikes in other characteristics",
+          "value": "The question asks whether algebraic dependence realizes the same doubled spike in a positive characteristic excluded by linear representability."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，Morales 的倍增 Lazarson 尖峰拟阵 $M_p$ 是否在某个满足 $\\operatorname{char}(F)>0$ 且 $\\operatorname{char}(F)\\ne p$ 的域 $F$ 上代数可表示？在 $F$ 上的代数表示由域扩张 $L/F$ 和每个底集元素的标记 $x_e\\in L$ 给出。对底集的任意子集 $I$，$I$ 在 $M_p$ 中独立当且仅当带索引的元素族 $(x_e)_{e\\in I}$ 在 $F$ 上代数无关。",
+          "title": "Morales 的倍增尖峰拟阵在其他特征下的代数可表示性",
+          "value": "此问考察同一个倍增尖峰拟阵能否在其线性表示所排除的某个正特征下用代数依赖实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santiago Morales"
+        ],
+        "locator": "Section 5, Question 5.3, p. 12 of arXiv:2612.14131v1.",
+        "path": "README.md",
+        "prior_credit": "Morales constructed the doubled spike and determined its linear characteristic set in Theorem 1.4. His construction starts from Lazarson’s spike, identified in spike coordinates by Wu and Sun. Morales cites Lindström for the algebraic characteristic set of the original Lazarson spike.",
+        "revision": "174c0cbab613aff859d5893d738a0696b78ed7d1",
+        "sha256": "935a32095daebf98b998b2666e2edb69f56f2acdca1b360c7fb32a3d3cdf0de8"
+      },
+      "state": "preparing",
+      "target_digest": "2f38173db91b75a41b9275334bf9b49dc538d75e7ad38798af1292cbe53f6baa"
+    }
+  }
 }
