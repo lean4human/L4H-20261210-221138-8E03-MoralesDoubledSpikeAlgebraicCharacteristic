@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each prime $p$, is Morales’s doubled Lazarson spike $M_p$ algebraic over some field $F$ with $\\operatorname{char}(F)>0$ and $\\operatorname{char}(F)\\ne p$?",
+      "id": "prime-and-fixed-matroid",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n=2(p+1)$ and $I_p=\\{1,\\ldots,p+1\\}$. The rank-$n$ spike $M_p$ has one tip and $n$ two-element legs indexed by $I_p\\times\\{0,1\\}$. A transversal chooses one element on every leg. For a set of legs $S$, write $T_S$ for the transversal that chooses the second element on the legs in $S$ and the first element on the remaining legs.",
+      "id": "ground-and-transversals",
+      "lean_fragment": "let Leg := Fin (p + 1) × Bool\n    let Ground := Option (Leg × Bool)\n    let rank := 2 * (p + 1)\n    let transversal : Finset Leg → Finset Ground := fun S =>\n      Finset.univ.image (fun leg : Leg => some (leg, decide (leg ∈ S)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dependent transversals are exactly those with $S=J\\times\\{0,1\\}$ for some $J\\subseteq I_p$ satisfying $p\\mid |J|$.",
+      "id": "dependent-transversals",
+      "lean_fragment": "let doubledZeroSum : Finset Leg → Prop := fun S =>\n      (∀ i : Fin (p + 1), (i, false) ∈ S ↔ (i, true) ∈ S) ∧\n        p ∣ (Finset.univ.filter (fun i : Fin (p + 1) => (i, false) ∈ S)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All other transversals are bases. An $n$-element nontransversal is a basis exactly when it meets at least $n-1$ legs.",
+      "id": "basis-test",
+      "lean_fragment": "let isBasis : Finset Ground → Prop := fun B =>\n      B.card = rank ∧\n        (((∀ S : Finset Leg, B ≠ transversal S) ∧\n          rank - 1 ≤ (Finset.univ.filter (fun leg : Leg =>\n            some (leg, false) ∈ B ∨ some (leg, true) ∈ B)).card) ∨\n         (∃ S : Finset Leg, B = transversal S ∧ ¬ doubledZeroSum S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independent sets are the subsets of bases.",
+      "id": "independent-sets",
+      "lean_fragment": "(∃ B : Finset Ground, isBasis B ∧ I ⊆ (↑B : Set Ground))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime $p$, is Morales’s doubled Lazarson spike $M_p$ algebraic over some field $F$ with $\\operatorname{char}(F)>0$ and $\\operatorname{char}(F)\\ne p$? An algebraic representation over $F$ consists of a field extension $L/F$ and labels $x_e\\in L$ for the ground elements.",
+      "id": "field-witnesses",
+      "lean_fragment": "∃ (F L : Type) (baseField : Field F) (extensionField : Field L),\n      letI : Field F := baseField\n      letI : Field L := extensionField\n      0 < ringChar F ∧ ringChar F ≠ p ∧\n        ∃ extension : Algebra F L,\n          letI : Algebra F L := extension\n          ∃ label : Ground → L,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every subset $I$ of the ground set, $I$ is independent in $M_p$ exactly when the indexed family $(x_e)_{e\\in I}$ is algebraically independent over $F$.",
+      "id": "all-subsets-equivalence",
+      "lean_fragment": "∀ I : Set Ground,\n              (∃ B : Finset Ground, isBasis B ∧ I ⊆ (↑B : Set Ground)) ↔\n                AlgebraicIndependent F (fun e : I => label e.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f167a3e8ce073b9bbc339ebaf5c3649d8f1e0c27",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the affirmative answer for every prime. Each prime indexes a specific doubled spike and can have its own base field, extension field and labelling. The labelling must reproduce independence for every ground subset.",
+      "credit": "Santiago Morales posed Question 5.3 and determined the linear characteristic set of the doubled spike in Theorem 1.4. The construction starts from Lazarson’s matroid. Morales credits Wu and Sun for its identification in spike coordinates and cites B. Lindström for the algebraic characteristic set of the original Lazarson spike.",
+      "motivation": "Morales’s doubled spikes have linear representations only in their construction characteristic. The question asks whether algebraic dependence realizes these same matroids in another positive characteristic.",
+      "statement": "For each prime $p$, is Morales’s doubled Lazarson spike $M_p$ algebraic over some field $F$ with $\\operatorname{char}(F)>0$ and $\\operatorname{char}(F)\\ne p$? An algebraic representation over $F$ consists of a field extension $L/F$ and labels $x_e\\in L$ for the ground elements. For every subset $I$ of the ground set, $I$ is independent in $M_p$ exactly when the indexed family $(x_e)_{e\\in I}$ is algebraically independent over $F$.",
+      "title": "Algebraic representability of Morales’s doubled spikes in other characteristics"
+    },
+    "zh": {
+      "contribution": "形式化目标是对每个素数作肯定回答。每个素数对应一个特定的倍增尖峰拟阵，可以选用各自的基域、扩张域和标记。标记必须准确实现底集每个子集的独立性。",
+      "credit": "Santiago Morales 提出问题 5.3，并在定理 1.4 中确定了倍增尖峰拟阵的线性特征集。此构造以 Lazarson 的拟阵为起点。Morales 将尖峰坐标的识别归功于 Wu 和 Sun，并引用 B. Lindström 关于原 Lazarson 尖峰拟阵代数特征集的结果。",
+      "motivation": "Morales 的倍增尖峰拟阵只在其构造特征下有线性表示。问题询问代数依赖能否在另一种正特征下实现同一个拟阵。",
+      "statement": "对每个素数 $p$，Morales 的倍增 Lazarson 尖峰拟阵 $M_p$ 是否在某个满足 $\\operatorname{char}(F)>0$ 且 $\\operatorname{char}(F)\\ne p$ 的域 $F$ 上代数可表示？在 $F$ 上的代数表示由域扩张 $L/F$ 和每个底集元素的标记 $x_e\\in L$ 给出。对底集的任意子集 $I$，$I$ 在 $M_p$ 中独立当且仅当带索引的元素族 $(x_e)_{e\\in I}$ 在 $F$ 上代数无关。",
+      "title": "Morales 的倍增尖峰拟阵在其他特征下的代数可表示性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221138-8E03-MoralesDoubledSpikeAlgebraicCharacteristic",
+  "review_scope": {
+    "boundary_cases": "Prime two gives the six-leg example in Section 3.1. The empty leg selection is a zero-sum selection. The full selection has nonzero sum because its original leg count is one more than the construction prime. The tip is handled by the nontransversal criterion, and the equivalence also tests the empty ground subset.",
+    "correspondence": {
+      "conclusion": "For each prime, the affirmative proposition requires a field extension and one labelling that preserves and reflects matroid independence for every ground subset.",
+      "correspondence": "The finite index and two Boolean choices relabel the paper’s legs and endpoints. The basis test recovers its exact matroid. The independence equivalence characterizes an algebraic representation of that matroid.",
+      "definitions": "Definitions 2.5–2.7 give the ground and transversals. Lemma 2.9 gives the basis test. Section 3, Proposition 3.2 and the proof of Theorem 1.4 fix the doubled spike. Section 5 defines algebraicity using a field extension and algebraically independent labels.",
+      "hypotheses": "The parameter ranges over all primes. The witness base field has positive characteristic different from the parameter. Labels lie in an extension of that base.",
+      "reviewer": "site-review-ME4N2jdiTTGmXYpV09zMXv8aKq_Mf6bdChx96xw5MFM",
+      "scope": "This is the universally affirmative reading of the question for the specific family from Theorem 1.4. Its negation requires a prime whose specific doubled spike has no algebraic representation in any other positive characteristic.",
+      "source_statement": "In Section 5, page 12 of arXiv:2612.14131v1, Santiago Morales asks in Question 5.3 whether his doubled spike is algebraic over a field of positive characteristic different from its construction prime."
+    },
+    "dependencies": "The correspondence uses Definitions 2.5–2.7, Lemma 2.9, Section 3, Definition 3.1, Proposition 3.2, the proof of Theorem 1.4, and Section 5 on pages 11–12. Mathlib supplies fields, algebras, finite sets, primality, ring characteristic and algebraic independence.",
+    "domains": "The ground is finite. From an arbitrary representation retain the finitely many coefficients from one nonzero polynomial relation for each dependent subset. Over the prime field these coefficients generate a countable subfield. Adjoining the finitely many labels gives a countable extension. Dependence retains its chosen relation and independence descends to the smaller base, so both fields can be presented on small types.",
+    "nonvacuity": "For each prime, selecting the second endpoint on one doubled leg produces a basis, and selecting it on none yields a dependent transversal. The same labelling must realize both behaviours. Page 11 establishes algebraicity in the construction characteristic, outside the requested witness range.",
+    "preparer": "site-publication-f167a3e8ce073b9bbc339ebaf5c3649d8f1e0c27",
+    "reviewer": "site-review-ME4N2jdiTTGmXYpV09zMXv8aKq_Mf6bdChx96xw5MFM",
+    "source_sha256": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f",
+    "target_digest": "2f38173db91b75a41b9275334bf9b49dc538d75e7ad38798af1292cbe53f6baa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santiago Morales"
+    ],
+    "locator": "Section 5, Question 5.3, p. 12 of arXiv:2612.14131v1.",
+    "path": "README.md",
+    "prior_credit": "Morales constructed the doubled spike and determined its linear characteristic set in Theorem 1.4. His construction starts from Lazarson’s spike, identified in spike coordinates by Wu and Sun. Morales cites Lindström for the algebraic characteristic set of the original Lazarson spike.",
+    "revision": "f167a3e8ce073b9bbc339ebaf5c3649d8f1e0c27",
+    "sha256": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f"
+  },
+  "source_digest": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f",
+  "sources": {
+    "README.md": {
+      "sha256": "01eab66909500b590586c6e2f349b0f8f0114697a9c415113eaec83fa13a3e1f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p →\n    let Leg := Fin (p + 1) × Bool\n    let Ground := Option (Leg × Bool)\n    let rank := 2 * (p + 1)\n    let transversal : Finset Leg → Finset Ground := fun S =>\n      Finset.univ.image (fun leg : Leg => some (leg, decide (leg ∈ S)))\n    let doubledZeroSum : Finset Leg → Prop := fun S =>\n      (∀ i : Fin (p + 1), (i, false) ∈ S ↔ (i, true) ∈ S) ∧\n        p ∣ (Finset.univ.filter (fun i : Fin (p + 1) => (i, false) ∈ S)).card\n    let isBasis : Finset Ground → Prop := fun B =>\n      B.card = rank ∧\n        (((∀ S : Finset Leg, B ≠ transversal S) ∧\n          rank - 1 ≤ (Finset.univ.filter (fun leg : Leg =>\n            some (leg, false) ∈ B ∨ some (leg, true) ∈ B)).card) ∨\n         (∃ S : Finset Leg, B = transversal S ∧ ¬ doubledZeroSum S))\n    ∃ (F L : Type) (baseField : Field F) (extensionField : Field L),\n      letI : Field F := baseField\n      letI : Field L := extensionField\n      0 < ringChar F ∧ ringChar F ≠ p ∧\n        ∃ extension : Algebra F L,\n          letI : Algebra F L := extension\n          ∃ label : Ground → L,\n            ∀ I : Set Ground,\n              (∃ B : Finset Ground, isBasis B ∧ I ⊆ (↑B : Set Ground)) ↔\n                AlgebraicIndependent F (fun e : I => label e.val)\n",
+    "state": "preparing",
+    "target_digest": "2f38173db91b75a41b9275334bf9b49dc538d75e7ad38798af1292cbe53f6baa"
+  },
+  "target_id": "proposition"
+}
